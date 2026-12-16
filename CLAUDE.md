@@ -45,8 +45,6 @@ Conflicts mostly come from both repositories bumping the same pinned version, be
 
 The problems below are known and deliberately left alone for now, so don't fix them unless asked. When one is fixed, remove its entry in the same commit as the fix.
 
-The push and pull request triggers in `.github/workflows/build.yml` name a branch called `bluefin`, which does not exist, so pushes to `main` don't start a build. The image is only built by the daily schedule at 10:05 UTC or by a manual run.
-
 The `anaconda-iso` disk build fails with a bootc-image-builder bug that is tracked in [osbuild/image-builder#2866](https://github.com/osbuild/image-builder/issues/2866), with a fix in [osbuild/image-builder#2904](https://github.com/osbuild/image-builder/pull/2904). The qcow2 build is unaffected.
 
 ## Commits
