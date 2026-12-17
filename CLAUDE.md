@@ -25,6 +25,10 @@ The GitHub Actions workflows are `.github/workflows/build.yml`, which builds, re
 
 There is no test suite. Building the image locally needs the `podman` and `just` commands, which may not be installed on the current machine, so check for them before relying on a local build, and don't install them unless asked. When they are available on a Linux machine with KVM, `just rebuild-qcow2` builds the image and a fresh qcow2 disk, and `just run-vm-qcow2` boots that disk in a QEMU container viewed in a web browser. The `run-vm-qcow2` recipe only builds a disk when none exists in `output/`, so without a rebuild it boots an older disk that lacks recent changes. For edited shell scripts, run `bash -n <file>`, and run `shellcheck` too if it is installed. Check TOML, YAML and JSON files for syntax before committing. After pushing, the build in GitHub Actions is the real test, and `bootc container lint` at the end of the `Containerfile` catches many image problems. Check runs with `gh run list`. The GitHub CLI points at this repository only when the setup script has been able to set it, which needs `gh` installed and signed in, so if it's unset, run `gh repo set-default jroxendale/jamie-os` first.
 
+## Comments
+
+The code should explain itself, and a comment only clarifies what the code can't say. Keep each comment to a single short, plain line, and never write a comment that runs over several lines.
+
 ## Keeping up with the upstream template
 
 This repository shares its history with ublue-os/image-template, so template changes arrive by merging. The link is recorded in the commits, so a fresh clone keeps it, but the `upstream` remote itself lives in `.git/config` and must be restored on each clone by running `scripts/setup-upstream.sh`. That script adds the remote, fetches only its `main` branch, disables pushing to it and points the GitHub CLI at this repository.
