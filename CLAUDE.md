@@ -22,10 +22,8 @@ The repository is still close to the original template. The roadmap below is in 
 8. **Dotfiles.** Make sure chezmoi is available, and add a recipe that initialises it from the `dotfiles` repository.
 9. **README.** Replace the template's tutorial with a short README that explains what the image is, how to switch to it and how to verify its signature.
 10. **Multi-architecture.** Build the image for arm64 as well as x86_64, so that it runs at native speed in virtual machines on Apple Silicon. This depends on the base image change, since Bazzite is published only for x86_64, while Fedora COSMIC Atomic is published for both. `build.yml` needs to build on both architectures, then publish and sign one tag that covers both, following the way Bluefin does it. Steam is available only for x86_64, so `build.sh` must skip RPM Fusion and Steam on arm64, and some Flatpaks may also be missing there. The arm64 build is for testing: it does not replace testing the x86_64 image on real hardware.
-11. **Disk images.** Fix the ISO configuration described below, then build a qcow2 disk and an ISO and test both in a virtual machine before installing on real hardware.
+11. **Disk images.** Build a qcow2 disk and an ISO and test both in a virtual machine before installing on real hardware.
 12. **Upstream tracking.** Template changes are rare, and copying the occasional one across by hand is easy, so the best way to keep up with the template is still undecided. Explore it once the image is further along. Whatever is chosen should keep this repository's history to its own commits and bring in only the changes that matter to this image.
-
-Two leftovers from the template also need fixing. The `Justfile` recipes for ISOs expect a `disk_config/iso.toml` file, but only `iso-gnome.toml` and `iso-kde.toml` exist, and both of those still switch the installed system to `ghcr.io/ublue-os/image-template`.
 
 Someday, well after the COSMIC image is finished, this repository might grow into one that builds several variants of the same customisations on different bases, such as Bluefin or Bazzite as well as COSMIC. Nothing should be built for that yet, but it is the reason for the separation described under "Making changes to the image".
 
